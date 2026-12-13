@@ -17,9 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'ostrel. — Smarter Financial Management',
+  title: 'merrow. — Ambient Capture Intelligence',
   description:
-    'Gain complete and confident control over each of your valuable assets with ease.',
+    'Record meetings, field notes, and studio sessions in crisp clarity with zero screen friction.',
 };
 
 export default function RootLayout({

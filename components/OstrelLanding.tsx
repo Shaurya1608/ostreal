@@ -2,10 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-const CLIP_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_070502_bacae70d-69f5-465a-a251-724e51cef5d2.mp4';
-const STILL_URL =
-  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_070316_b451f241-844e-4014-9990-8d306472fdfd.png&w=900&q=90';
+const CLIP_URL = '/robot-hand.mp4';
+const STILL_URL = '/robot-hand-still.png';
 
 const WIRE_PATHS = [
   // left top: left edge y262 -> x140 -> y444 -> x296
@@ -35,94 +33,93 @@ const PULSE_CONFIG = [
   { pathIdx: 6, dur: '11s', delay: '-7.9s' },
 ];
 
-const STATEMENT_BEFORE = ['Ostrel'];
+const STATEMENT_BEFORE = ['Merrow'];
 const STATEMENT_AFTER = [
   'helps',
-  'finance',
-  'managers',
-  'eliminate',
-  'manual',
-  'work,',
-  'gain',
-  'real-time',
-  'visibility',
-  'into',
-  'financial',
-  'performance,',
+  'product',
+  'teams',
+  'capture',
+  'spoken',
+  'ideas,',
+  'preserve',
+  'every',
+  'technical',
+  'nuance,',
   'and',
-  'make',
-  'faster,',
-  'data-driven',
-  'decisions',
-  'through',
-  'intelligent',
-  'AI',
-  'automation.',
+  'turn',
+  'raw',
+  'voice',
+  'sessions',
+  'into',
+  'searchable',
+  'shared',
+  'studio',
+  'memory.',
 ];
 
 const PLATFORM_MODULES = [
   {
     num: '01',
-    name: 'Treasury & Cash Flow',
-    brief: 'Sweep multi-currency balances and view consolidated liquidity across every entity.',
-    title: 'Global Liquidity',
-    date: 'Q1 Live Feed · Consolidated',
-    kpi: '$ 48,290,400',
-    badge: '14.2%',
-    bars: [54, 62, 58, 76, 84, 92, 88],
+    name: 'Studio Voice Sync',
+    brief: 'Dock your sage pebble or stream via BLE to push crystal-clear recordings directly into structured notes.',
+    title: 'Sessions Indexed',
+    date: 'Q1 Studio Feed · Active',
+    kpi: '12,480 clips',
+    badge: '22.4% more',
+    bars: [58, 66, 71, 79, 86, 94, 89],
     hi: 5,
     metrics: [
-      ['Operating Sweep', '$28.4M'],
-      ['Reserve Treasury', '$14.1M'],
-      ['FX Buffer', '$5.79M'],
+      ['Audio Fidelity', '48 kHz'],
+      ['Speaker ID', '99.1%'],
+      ['Export Latency', '0.9 s'],
     ],
   },
   {
     num: '02',
-    name: 'Automated Reconciliation',
-    brief: 'Match bank feeds, ERP entries, and card settlements in seconds without manual CSV checks.',
-    title: 'Reconciliation Rate',
-    date: 'Last 7 Close Cycles',
-    kpi: '99.84%',
-    badge: '0.4% faster',
-    bars: [78, 84, 88, 91, 95, 97, 99],
+    name: 'Instant Action Extraction',
+    brief: 'Distill decisions, owners, and open engineering blockers from multi-hour critiques in seconds.',
+    title: 'Decision Accuracy',
+    date: 'Rolling 30-Day Window',
+    kpi: '98.6%',
+    badge: '1.4% higher',
+    bars: [68, 76, 82, 87, 92, 96, 98],
     hi: 6,
     metrics: [
-      ['Auto-Matched', '184,210'],
-      ['Exception Queue', '14'],
-      ['Mean Match Time', '110 ms'],
+      ['Specs Drafted', '3,410'],
+      ['Open Loops', '12'],
+      ['Digest Speed', '320 ms'],
     ],
   },
   {
     num: '03',
-    name: 'Multi-Entity Ledger',
-    brief: 'Standardize tax rules, intercompany eliminations, and audit trails across subsidiaries.',
-    title: 'Close Velocity',
-    date: '18 Active Subsidiaries',
-    kpi: '1.4 Days',
-    badge: '80% shorter',
-    bars: [42, 48, 60, 72, 86, 94, 79],
+    name: 'Multi-Dialect Acoustic Engine',
+    brief: 'Transcribe mixed-language brainstorms and field interviews cleanly even in noisy environments.',
+    title: 'Supported Dialects',
+    date: 'Whisper-Grade On-Device',
+    kpi: '42 Languages',
+    badge: 'Live Diarization',
+    bars: [46, 54, 65, 75, 84, 95, 81],
     hi: 5,
     metrics: [
-      ['Eliminations', 'Automated'],
-      ['Journal Rules', '312 active'],
-      ['Audit Readiness', '100%'],
+      ['Noise Floor', '-42 dB'],
+      ['Custom Terms', '1,800 active'],
+      ['Offline Pack', 'Included'],
     ],
   },
   {
     num: '04',
-    name: 'Real-Time Forecasting',
-    brief: 'Model runway, scenario shocks, and capital commitments with board-ready variance tracking.',
-    title: 'Forecast Accuracy',
-    date: 'Rolling 12-Month Window',
-    kpi: '98.8%',
-    badge: '±1.2% var',
-    bars: [65, 70, 68, 82, 89, 91, 96],
+    name: 'Shared Knowledge Vault',
+    brief: 'Search across years of recorded prototypes, user interviews, and pinpointed audio timestamps.',
+    title: 'Citation Precision',
+    date: 'Indexed Team Archive',
+    kpi: '99.4%',
+    badge: '0.6% drift',
+    bars: [64, 70, 75, 83, 88, 92, 97],
     hi: 6,
     metrics: [
-      ['Base Runway', '34 mos'],
-      ['Capex Variance', '-0.8%'],
-      ['Next Close', 'T-3 hrs'],
+      ['Linked Notes', '84,200'],
+      ['Audio Links', '100%'],
+      ['Vault Encryption', 'Hardware E2EE'],
     ],
   },
 ];
@@ -130,41 +127,41 @@ const PLATFORM_MODULES = [
 const WEEKDAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 
 const ARCH_CARDS = [
-  { num: 'SYS // 01', stat: '42 ms', title: 'Live Ledger Sync', desc: 'Continuous two-way streaming across banking rails and ERP instances.' },
-  { num: 'SYS // 02', stat: '100%', title: 'Policy Guardrails', desc: 'Approval matrices and anomaly thresholds enforced prior to payout.' },
-  { num: 'SYS // 03', stat: 'SOC 2', title: 'Verifiable Trails', desc: 'Immutable cryptographic provenance linked to every journal entry.' },
+  { num: 'CORE // 01', stat: '0.4 W', title: 'Ultra-Low Draw', desc: 'Fourteen days of standby and continuous field capture on a single charge.' },
+  { num: 'CORE // 02', stat: '38 dB', title: 'Beamform Array', desc: 'Isolates foreground speech cleanly across bustling studios and field sites.' },
+  { num: 'CORE // 03', stat: 'E2EE', title: 'Hardware Vault Key', desc: 'Device-level cryptographic sealing before any recording leaves your hand.' },
 ];
 
 const PRICING_TIERS = [
   {
-    name: 'Growth',
-    tag: 'TEAM',
-    price: '$890',
-    unit: '/mo',
-    desc: 'For scaling finance teams replacing manual spreadsheets.',
-    bullets: ['Up to 3 subsidiaries', 'Automated bank reconciliation', 'Real-time expense analytics', 'ERP core connectors'],
+    name: 'Solo Token',
+    tag: 'CREATOR',
+    price: '$290',
+    unit: '/device',
+    desc: 'For researchers, founders, and designers capturing field notes daily.',
+    bullets: ['1 matte sage hardware pebble', 'Unlimited offline transcription', 'Markdown & PDF spec exports', '1-year hardware replacement'],
     featured: false,
-    cta: 'Get started',
+    cta: 'Order token',
   },
   {
-    name: 'Scale',
-    tag: 'POPULAR',
-    price: '$2,400',
-    unit: '/mo',
-    desc: 'Full multi-entity automation and continuous close controls.',
-    bullets: ['Up to 25 subsidiaries', 'Automated intercompany eliminations', 'Custom AI policy guardrails', 'Dedicated onboarding lead'],
+    name: 'Studio Fleet',
+    tag: 'MOST POPULAR',
+    price: '$1,450',
+    unit: '/5 units',
+    desc: 'Connected team voice memory with automatic routing across docs.',
+    bullets: ['5 hardware pebbles + charging tray', 'Shared cross-project recall graph', 'Automatic action item routing', 'Team SSO & admin workspace'],
     featured: true,
     cta: 'Request demo',
   },
   {
-    name: 'Enterprise',
-    tag: 'GLOBAL',
+    name: 'Enterprise Vault',
+    tag: 'DEDICATED',
     price: 'Custom',
     unit: '',
-    desc: 'Tailored treasury infrastructure with SLA-backed uptime.',
-    bullets: ['Unlimited global entities', 'Private cloud & SSO / SAML', 'Custom webhook & API throughput', '24/7 institutional support'],
+    desc: 'Private-cloud acoustic deployment for distributed engineering orgs.',
+    bullets: ['25+ provisioned hardware units', 'On-prem / private key enclave', 'Custom domain glossaries', 'Priority courier replacement'],
     featured: false,
-    cta: 'Request demo',
+    cta: 'Contact studio',
   },
 ];
 
@@ -265,9 +262,8 @@ export default function OstrelLanding() {
     let program: WebGLProgram | null = null;
     let quadBuf: WebGLBuffer | null = null;
     let stillTex: WebGLTexture | null = null;
+    let videoTex: WebGLTexture | null = null;
     let stillReady = false;
-    const frameTextures: WebGLTexture[] = [];
-    let clipCachedDone = false;
 
     if (gl) {
       const vsSrc = `
@@ -356,19 +352,19 @@ export default function OstrelLanding() {
     };
     stillImg.src = STILL_URL;
 
-    // Off-screen video playback + frame texture caching (~0.068s cadence)
+    // Continuous muted off-screen video playback streamed into WebGL
     const video = document.createElement('video');
     video.crossOrigin = 'anonymous';
     video.muted = true;
+    video.loop = true;
     video.playsInline = true;
     video.preload = 'auto';
 
-    let lastCapTime = -1;
     let videoStarted = false;
     let playbackFallbackAttached = false;
 
     const tryPlayClip = () => {
-      if (destroyed || reduced || videoStarted) return;
+      if (destroyed || reduced || !video.paused) return;
       const p = video.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
@@ -394,17 +390,12 @@ export default function OstrelLanding() {
       }
     };
 
-    const onVideoEnded = () => {
-      if (!destroyed && frameTextures.length > 0) {
-        clipCachedDone = true;
-      }
-    };
-
     if (!reduced) {
-      video.addEventListener('ended', onVideoEnded);
+      video.addEventListener('loadeddata', tryPlayClip, { once: true });
       video.addEventListener('canplay', tryPlayClip, { once: true });
       video.src = CLIP_URL;
       video.load();
+      tryPlayClip();
     }
 
     // Cursor & idle state
@@ -415,8 +406,8 @@ export default function OstrelLanding() {
 
     let smoothX = 0.5;
     let smoothY = 0.5;
-    let pose = 0.5;
-    let lastDrawnTex: WebGLTexture | null = null;
+    let lastVideoTime = -1;
+    let stillShown = false;
 
     const onPointerMove = (e: PointerEvent) => {
       pointerX = clamp(e.clientX / Math.max(1, window.innerWidth));
@@ -444,9 +435,9 @@ export default function OstrelLanding() {
 
     let statsAnimated = false;
     const statItems = [
-      { prefix: '', target: 500, suffix: '+' },
-      { prefix: '', target: 80, suffix: '%' },
-      { prefix: '$', target: 20, suffix: 'B+' },
+      { prefix: '', target: 1200, decimals: 0, suffix: '+' },
+      { prefix: '', target: 94, decimals: 0, suffix: '%' },
+      { prefix: '', target: 4.8, decimals: 1, suffix: 'M+' },
     ];
     const statEls = Array.from(statsRowEl.querySelectorAll<HTMLElement>('.astat b'));
     let statsRaf = 0;
@@ -468,7 +459,8 @@ export default function OstrelLanding() {
         const e = 1 - Math.pow(1 - k, 3);
         statEls.forEach((el, i) => {
           const it = statItems[i];
-          el.textContent = `${it.prefix}${Math.round(it.target * e)}${it.suffix}`;
+          const val = it.decimals ? (it.target * e).toFixed(it.decimals) : String(Math.round(it.target * e));
+          el.textContent = `${it.prefix}${val}${it.suffix}`;
         });
         if (k < 1) statsRaf = requestAnimationFrame(step);
       };
@@ -522,23 +514,6 @@ export default function OstrelLanding() {
       const dt = clamp((now - lastNow) / 1000, 0, 0.05);
       lastNow = now;
 
-      // Sample frames from video while it plays once off-screen
-      if (
-        !reduced &&
-        !clipCachedDone &&
-        video.readyState >= 2 &&
-        !video.paused &&
-        video.currentTime >= 0
-      ) {
-        if (lastCapTime < 0 || video.currentTime - lastCapTime >= 0.068) {
-          const tex = createTexFromSource(video);
-          if (tex) {
-            frameTextures.push(tex);
-            lastCapTime = video.currentTime;
-          }
-        }
-      }
-
       // Pointer / Idle target
       const isIdle = !pointerActive || now - lastMoveTime > 4000;
       const tSec = now / 1000;
@@ -553,24 +528,22 @@ export default function OstrelLanding() {
       const dx = smoothX - 0.5;
       const dy = smoothY - 0.5;
 
-      // Update WebGL hand texture & 3D pose
-      if (!reduced && clipCachedDone && frameTextures.length > 0) {
-        pose += (smoothX - pose) * (1 - Math.exp(-9 * dt));
-        const cx = clamp((pose - 0.5) * 1.12 + 0.5, 0, 1);
-        const u = cx <= 0.5 ? (cx / 0.5) * 0.36 : 0.36 + ((cx - 0.5) / 0.5) * 0.64;
-        const idx = clamp(
-          Math.round(u * (frameTextures.length - 1)),
-          0,
-          frameTextures.length - 1
-        );
-        const tex = frameTextures[idx];
-        if (tex !== lastDrawnTex) {
-          drawTexture(tex);
-          lastDrawnTex = tex;
+      // Stream live playing video frame through WebGL chroma-key shader
+      if (!reduced && gl && video.readyState >= 2) {
+        if (video.paused && !videoStarted) tryPlayClip();
+        if (video.currentTime !== lastVideoTime) {
+          lastVideoTime = video.currentTime;
+          if (!videoTex) {
+            videoTex = createTexFromSource(video);
+          } else {
+            gl.bindTexture(gl.TEXTURE_2D, videoTex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+          }
+          drawTexture(videoTex);
         }
-      } else if (stillReady && stillTex && lastDrawnTex !== stillTex) {
+      } else if (stillReady && stillTex && !stillShown) {
+        stillShown = true;
         drawTexture(stillTex);
-        lastDrawnTex = stillTex;
       }
 
       if (!reduced) {
@@ -649,13 +622,12 @@ export default function OstrelLanding() {
       document.removeEventListener('mouseleave', onPointerLeave);
       window.removeEventListener('scroll', updateStatement);
       statsIO.disconnect();
-      video.removeEventListener('ended', onVideoEnded);
       video.pause();
       video.removeAttribute('src');
       video.load();
       if (gl) {
         if (stillTex) gl.deleteTexture(stillTex);
-        frameTextures.forEach((t) => gl.deleteTexture(t));
+        if (videoTex) gl.deleteTexture(videoTex);
         if (quadBuf) gl.deleteBuffer(quadBuf);
         if (program) gl.deleteProgram(program);
       }
@@ -678,7 +650,7 @@ export default function OstrelLanding() {
               key={`w-${i}`}
               d={d}
               fill="none"
-              stroke="#cfcabb"
+              stroke="var(--wire)"
               strokeWidth="1.6"
               strokeLinecap="round"
             />
@@ -738,7 +710,7 @@ export default function OstrelLanding() {
               <div className="nav-tile">
                 <Asterisk size="1.5rem" />
               </div>
-              <span className="wordmark">ostrel.</span>
+              <span className="wordmark">merrow.</span>
               <button
                 type="button"
                 className={`menu-btn ${menuOpen ? 'open' : ''}`}
@@ -752,29 +724,29 @@ export default function OstrelLanding() {
             </div>
             <nav className={`dropdown ${menuOpen ? 'open' : ''}`} aria-label="Primary">
               <a href="#product" onClick={() => setMenuOpen(false)}>
-                <span>Product</span>
+                <span>Workspace</span>
                 <em>01</em>
               </a>
               <a href="#automation" onClick={() => setMenuOpen(false)}>
-                <span>Automation</span>
+                <span>Hardware</span>
                 <em>02</em>
               </a>
               <a href="#pricing" onClick={() => setMenuOpen(false)}>
-                <span>Pricing</span>
+                <span>Editions</span>
                 <em>03</em>
               </a>
               <a href="#customers" onClick={() => setMenuOpen(false)}>
-                <span>Customers</span>
+                <span>Field Notes</span>
                 <em>04</em>
               </a>
             </nav>
           </div>
           <div className="nav-actions">
             <a href="#pricing" className="btn btn-maroon">
-              Log in
+              Order token
             </a>
             <a href="#product" className="btn btn-white">
-              Sign up
+              Watch film
             </a>
           </div>
         </header>
@@ -783,69 +755,69 @@ export default function OstrelLanding() {
         <div className="headline" ref={headlineRef}>
           <div className="backed">
             <span>Backed by</span>
-            <span className="f-tile">F</span>
-            <span>Fernhollow</span>
+            <span className="f-tile">B</span>
+            <span>Brackenhill</span>
           </div>
           <h1>
             <span className="line">
               <span className="wmask">
                 <span className="w" style={{ animationDelay: '0s' }}>
-                  Smarter
+                  Ambient
                 </span>
               </span>{' '}
               <span className="wmask">
                 <span className="w taupe" style={{ animationDelay: '0.08s' }}>
-                  Financial
+                  Capture
                 </span>
               </span>
             </span>
             <span className="line">
               <span className="wmask">
                 <span className="w" style={{ animationDelay: '0.16s' }}>
-                  Management
+                  Intelligence
                 </span>
               </span>
             </span>
           </h1>
           <p className="subcopy">
-            Gain complete and confident control over each of your valuable assets with ease.
+            Record meetings, field notes, and studio sessions in crisp clarity with zero screen friction.
           </p>
           <div className="hero-ctas">
             <a href="#pricing" className="btn btn-lg btn-maroon">
-              Get started
+              Reserve unit
             </a>
             <a href="#product" className="btn btn-lg btn-white">
-              Request demo
+              Explore specs
             </a>
           </div>
         </div>
 
         {/* 6. Hand WebGL canvas */}
         <div className="hand-wrap" ref={handWrapRef}>
-          <canvas ref={handCvRef} width={660} height={880} />
+          <canvas ref={handCvRef} width={540} height={960} />
         </div>
 
         {/* 7. Info block */}
         <div className="info" ref={infoRef}>
           <div className="info-tag">
             <Asterisk size="1.1rem" />
-            <span>/Info/</span>
+            <span>/Overview/</span>
           </div>
           <p className="info-p">
-            Ostrel helps finance managers automate manual work, gain real-time visibility into financial{' '}
+            Merrow helps product teams capture spoken context, sync clean summaries into daily{' '}
             <span className="dim">
-              performance, and make faster, data-driven decisions with intelligent AI-powered automation.
+              workflows, and recall every decision through low-power on-device acoustic models.
             </span>
           </p>
         </div>
 
-        {/* 8. Finance cards */}
+        {/* 8. Telemetry cards */}
         <div className="cards">
           <div className="fcard" ref={card1Ref}>
             <div className="fcard-glare" />
             <div className="fc-top">
               <div>
-                <div className="fc-title">Total Expenses</div>
+                <div className="fc-title">Weekly Capture</div>
                 <div className="fc-date">Feb 01, 2025 - Feb 05, 2025</div>
               </div>
               <div className="fc-tools">
@@ -871,15 +843,15 @@ export default function OstrelLanding() {
               </div>
             </div>
             <div className="fc-mid">
-              <div className="fc-amt">$ 678.23</div>
+              <div className="fc-amt">14.2 hrs</div>
               <div className="fc-badge-row">
                 <span className="fc-badge">
                   <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M1.5 8.5 5 5l2 2 3.5-3.5M8 3.5h2.5V6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  10.5%
+                  18.4%
                 </span>
-                <span>from last month</span>
+                <span>vs last sprint</span>
               </div>
             </div>
             <div className="fc-bot">
@@ -894,18 +866,18 @@ export default function OstrelLanding() {
                 />
               </svg>
               <div className="fc-legend">
-                <div className="fc-leg-head">All categories</div>
+                <div className="fc-leg-head">All sessions</div>
                 <div className="fc-leg-row">
-                  <span className="fc-leg-name"><i />Dining &amp; Drinks</span>
-                  <span>$603.19</span>
+                  <span className="fc-leg-name"><i />Design Reviews</span>
+                  <span>8.6 hrs</span>
                 </div>
                 <div className="fc-leg-row">
-                  <span className="fc-leg-name"><i />Charity &amp; Donations</span>
-                  <span>$44.70</span>
+                  <span className="fc-leg-name"><i />Field Interviews</span>
+                  <span>3.9 hrs</span>
                 </div>
                 <div className="fc-leg-row">
-                  <span className="fc-leg-name"><i />Uncategorized</span>
-                  <span>$30.00</span>
+                  <span className="fc-leg-name"><i />Voice Memos</span>
+                  <span>1.7 hrs</span>
                 </div>
               </div>
             </div>
@@ -915,7 +887,7 @@ export default function OstrelLanding() {
             <div className="fcard-glare" />
             <div className="fc-top">
               <div>
-                <div className="fc-title">Total Income</div>
+                <div className="fc-title">Recall Index</div>
                 <div className="fc-date">Feb 01, 2025 - Feb 05, 2025</div>
               </div>
               <div className="fc-tools">
@@ -941,15 +913,15 @@ export default function OstrelLanding() {
               </div>
             </div>
             <div className="fc-mid">
-              <div className="fc-amt">$ 15,000.00</div>
+              <div className="fc-amt">1,480 notes</div>
               <div className="fc-badge-row">
                 <span className="fc-badge">
                   <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M1.5 8.5 5 5l2 2 3.5-3.5M8 3.5h2.5V6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  9.5%
+                  94.2%
                 </span>
-                <span>from last month</span>
+                <span>auto-tagged</span>
               </div>
             </div>
             <div className="fc-bot">
@@ -964,18 +936,18 @@ export default function OstrelLanding() {
                 />
               </svg>
               <div className="fc-legend">
-                <div className="fc-leg-head">All categories</div>
+                <div className="fc-leg-head">All entries</div>
                 <div className="fc-leg-row">
-                  <span className="fc-leg-name"><i />Salary &amp; Wages</span>
-                  <span>$7,000.00</span>
+                  <span className="fc-leg-name"><i />Action Items</span>
+                  <span>620</span>
                 </div>
                 <div className="fc-leg-row">
-                  <span className="fc-leg-name"><i />Freelance Income</span>
-                  <span>$7,300.00</span>
+                  <span className="fc-leg-name"><i />Specs &amp; Briefs</span>
+                  <span>540</span>
                 </div>
                 <div className="fc-leg-row">
-                  <span className="fc-leg-name"><i />Uncategorized</span>
-                  <span>$700.00</span>
+                  <span className="fc-leg-name"><i />Audio Clips</span>
+                  <span>320</span>
                 </div>
               </div>
             </div>
@@ -1017,16 +989,16 @@ export default function OstrelLanding() {
 
         <div className="about-stats" ref={statsRowRef}>
           <div className="astat">
-            <b>500+</b>
-            <span>Companies Optimizing</span>
+            <b>1200+</b>
+            <span>Studios Equipped</span>
           </div>
           <div className="astat">
-            <b>80%</b>
-            <span>Faster Financial Reporting</span>
+            <b>94%</b>
+            <span>Fewer Missed Notes</span>
           </div>
           <div className="astat">
-            <b>$20B+</b>
-            <span>Financial Data Processed</span>
+            <b>4.8M+</b>
+            <span>Hours Indexed</span>
           </div>
         </div>
 
@@ -1041,34 +1013,34 @@ export default function OstrelLanding() {
             <path
               d="M0 90 L420 90 Q436 90 436 106 L436 220 Q436 236 452 236 L1432 236"
               fill="none"
-              stroke="rgba(239,230,216,.24)"
+              stroke="rgba(234,240,235,.22)"
               strokeWidth="1.5"
             />
             <path
               d="M0 340 L680 340 Q696 340 696 324 L696 140 Q696 124 712 124 L1432 124"
               fill="none"
-              stroke="rgba(239,230,216,.18)"
+              stroke="rgba(234,240,235,.16)"
               strokeWidth="1.5"
             />
             <path
               className="wire-pulse"
               d="M0 90 L420 90 Q436 90 436 106 L436 220 Q436 236 452 236 L1432 236"
-              style={{ stroke: '#f3ebe3', animationDuration: '6s', animationDelay: '-1.5s' }}
+              style={{ stroke: 'var(--cream)', animationDuration: '6s', animationDelay: '-1.5s' }}
             />
           </svg>
           <div className="bronze-inner">
             <div>
               <div className="bronze-tag">
                 <Asterisk size="1.1rem" />
-                <span>/Architecture/</span>
+                <span>/Hardware Core/</span>
               </div>
               <h2 className="bronze-h">
-                Continuous close.
+                One tap capture.
                 <br />
-                <span className="soft">Zero spreadsheets.</span>
+                <span className="soft">Whisper-quiet recall.</span>
               </h2>
               <p className="bronze-p">
-                Every bank transaction, intercompany transfer, and treasury sweep is normalized in real time before close even begins.
+                Machined acoustic silicon, multi-mic beamforming, and end-to-end encryption sealed inside a matte sage token.
               </p>
             </div>
             <div className="arch-grid">
@@ -1088,7 +1060,7 @@ export default function OstrelLanding() {
         </div>
       </section>
 
-      {/* WARM BEIGE PLATFORM SECTION (Echoes Top Hero Aesthetics) */}
+      {/* WARM BEIGE WORKSPACE SECTION */}
       <section className="platform-sec" id="product">
         <svg
           ref={platWiresRef}
@@ -1100,13 +1072,13 @@ export default function OstrelLanding() {
           <path
             d="M0 160 L190 160 Q206 160 206 176 L206 680 Q206 696 222 696 L1220 696 Q1236 696 1236 680 L1236 180 Q1236 164 1252 164 L1432 164"
             fill="none"
-            stroke="#cfcabb"
+            stroke="var(--wire)"
             strokeWidth="1.6"
           />
           <path
             d="M0 780 L110 780 Q126 780 126 764 L126 420 Q126 404 142 404 L1432 404"
             fill="none"
-            stroke="#cfcabb"
+            stroke="var(--wire)"
             strokeWidth="1.6"
           />
           <path
@@ -1138,24 +1110,24 @@ export default function OstrelLanding() {
             <div>
               <div className="info-tag">
                 <Asterisk size="1.1rem" />
-                <span>/Platform/</span>
+                <span>/Workspace/</span>
               </div>
               <h2 className="plat-title">
-                Built for <span className="taupe">modern</span>
+                Engineered for <span className="taupe">focused</span>
                 <br />
-                finance teams
+                creative teams
               </h2>
             </div>
             <div>
               <p className="plat-sub">
-                Four connected modules running off one real-time ledger — inspect liquidity, exceptions, and forecasts without exporting a single tab.
+                From live studio reviews to multi-country field interviews, every spoken insight flows cleanly into searchable team memory.
               </p>
               <div className="plat-actions">
                 <a href="#pricing" className="btn btn-maroon">
-                  Get started
+                  Order token
                 </a>
                 <a href="#customers" className="btn btn-white">
-                  Request demo
+                  Read notes
                 </a>
               </div>
             </div>
@@ -1257,36 +1229,36 @@ export default function OstrelLanding() {
             <div>
               <div className="about-pill">
                 <Asterisk size="1.15rem" />
-                <span>CUSTOMERS</span>
+                <span>FIELD NOTES</span>
               </div>
               <blockquote className="cust-quote">
-                &ldquo;Ostrel cut our month-end close from eleven days to under thirty-six hours{' '}
-                <span className="dim">across fourteen operating subsidiaries.&rdquo;</span>
+                &ldquo;Merrow replaced clunky meeting bots across forty designers{' '}
+                <span className="dim">and turned studio critiques into living engineering specs.&rdquo;</span>
               </blockquote>
-              <div className="cust-by">MAREN LINDQVIST · VP FINANCE, HALCYON GROUP</div>
+              <div className="cust-by">DEVON TAKAHASHI · HEAD OF DESIGN, VANDEN ARCHIVE</div>
             </div>
 
             <div className="cust-logos">
               <div className="cust-logo-row">
                 <span className="cust-logo-name">
                   <Asterisk size="1.8rem" />
-                  <span>Halcyon Group</span>
+                  <span>Vanden Archive</span>
                 </span>
-                <span className="cust-logo-stat">-74% CLOSE TIME</span>
+                <span className="cust-logo-stat">-68% ADMIN TIME</span>
               </div>
               <div className="cust-logo-row">
                 <span className="cust-logo-name">
                   <Asterisk size="1.8rem" />
-                  <span>Northwind Logistics</span>
+                  <span>Sable &amp; Finch Labs</span>
                 </span>
-                <span className="cust-logo-stat">99.9% MATCHED</span>
+                <span className="cust-logo-stat">42 LANGUAGES</span>
               </div>
               <div className="cust-logo-row">
                 <span className="cust-logo-name">
                   <Asterisk size="1.8rem" />
-                  <span>Paperfold Systems</span>
+                  <span>Oakhurst Architecture</span>
                 </span>
-                <span className="cust-logo-stat">$4.2B VOLUME</span>
+                <span className="cust-logo-stat">18K+ SESSIONS</span>
               </div>
             </div>
           </div>
@@ -1296,12 +1268,12 @@ export default function OstrelLanding() {
               <div>
                 <div className="about-pill">
                   <Asterisk size="1.15rem" />
-                  <span>PRICING</span>
+                  <span>EDITIONS</span>
                 </div>
-                <h2 className="pricing-title">Transparent institutional infrastructure.</h2>
+                <h2 className="pricing-title">Hardware built for daily work.</h2>
               </div>
-              <p className="plat-sub" style={{ color: '#b9aaa2' }}>
-                Flat predictable pricing per entity tier with full treasury support and zero hidden transaction fees.
+              <p className="plat-sub" style={{ color: 'var(--card-sub)' }}>
+                Direct-to-studio pricing including hardware pebble, magnetic USB-C dock, and encrypted workspace sync.
               </p>
             </div>
 
@@ -1345,13 +1317,13 @@ export default function OstrelLanding() {
           <div className="bronze-streak" ref={closingStreakRef} />
           <div className="closing-inner">
             <div className="closing-top">
-              <h2 className="closing-h">Take complete control of every asset.</h2>
+              <h2 className="closing-h">Keep every conversation at hand.</h2>
               <div className="hero-ctas" style={{ marginTop: 0 }}>
                 <a href="#pricing" className="btn btn-lg btn-maroon">
-                  Get started
+                  Order token
                 </a>
                 <a href="#product" className="btn btn-lg btn-white">
-                  Request demo
+                  Explore specs
                 </a>
               </div>
             </div>
@@ -1360,15 +1332,15 @@ export default function OstrelLanding() {
                 <span className="nav-tile">
                   <Asterisk size="1.5rem" />
                 </span>
-                <span>ostrel.</span>
+                <span>merrow.</span>
               </span>
               <nav className="closing-links" aria-label="Footer">
-                <a href="#product">Product</a>
-                <a href="#automation">Automation</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#customers">Customers</a>
+                <a href="#product">Workspace</a>
+                <a href="#automation">Hardware</a>
+                <a href="#pricing">Editions</a>
+                <a href="#customers">Field Notes</a>
               </nav>
-              <span>© 2026 Ostrel Financial Inc.</span>
+              <span>© 2026 Merrow Acoustics Ltd.</span>
             </div>
           </div>
         </footer>
